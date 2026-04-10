@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="tr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="2026 FIFA Dünya Kupası - Canlı skorlar, grup puan durumu, gol krallığı ve daha fazlası / FIFA World Cup 2026 - Live scores, group standings, top scorers">
+  <meta name="theme-color" content="#050a15">
+  <title>⚽ FIFA World Cup 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Russo+One&family=Noto+Sans+Arabic:wght@400;700&family=Noto+Sans+SC:wght@400;700&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+
+<div class="bg-orbs">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+
+    <div class="nav-logo" id="logo-btn">
+      <div class="logo-icon-wrap">⚽</div>
+      <div class="logo-text">
+        <span class="logo-main">World Cup</span>
+        <span class="logo-year">2026</span>
+      </div>
+    </div>
+
+    <div class="nav-links" id="nav-links">
+      <button class="nav-btn active" data-section="home" id="nav-home">
+        <span class="nav-icon">🏠</span>
+        <span data-i18n="nav.home">Ana Sayfa</span>
+      </button>
+      <button class="nav-btn" data-section="live" id="nav-live">
+        <span class="nav-icon live-nav-dot"></span>
+        <span data-i18n="nav.live">Canlı</span>
+        <span class="live-count-badge hidden" id="live-count-badge">0</span>
+      </button>
+      <button class="nav-btn" data-section="groups" id="nav-groups">
+        <span class="nav-icon">📊</span>
+        <span data-i18n="nav.groups">Gruplar</span>
+      </button>
+      <button class="nav-btn" data-section="schedule" id="nav-schedule">
+        <span class="nav-icon">📅</span>
+        <span data-i18n="nav.schedule">Program</span>
+      </button>
+      <button class="nav-btn" data-section="stats" id="nav-stats">
+        <span class="nav-icon">🏆</span>
+        <span data-i18n="nav.stats">İstatistik</span>
+      </button>
+      <button class="nav-btn" data-section="settings" id="nav-settings">
+        <span class="nav-icon">⚙️</span>
+        <span data-i18n="nav.settings">Ayarlar</span>
+      </button>
+    </div>
+
+    <div class="nav-right">
+      <div class="lang-selector" id="lang-selector">
+        <button class="lang-current-btn" id="lang-toggle">
+          <span id="current-lang-flag">🇹🇷</span>
+          <span id="current-lang-name">TR</span>
+          <svg class="chevron" viewBox="0 0 10 6"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+        </button>
+        <div class="lang-dropdown hidden" id="lang-dropdown"></div>
+      </div>
+
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+  </div>
+
+  <div class="mobile-nav hidden" id="mobile-nav">
+    <button class="nav-btn" data-section="home" data-mobile>🏠 <span data-i18n="nav.home">Ana Sayfa</span></button>
+    <button class="nav-btn" data-section="live" data-mobile>🔴 <span data-i18n="nav.live">Canlı</span></button>
+    <button class="nav-btn" data-section="groups" data-mobile>📊 <span data-i18n="nav.groups">Gruplar</span></button>
+    <button class="nav-btn" data-section="schedule" data-mobile>📅 <span data-i18n="nav.schedule">Program</span></button>
+    <button class="nav-btn" data-section="stats" data-mobile>🏆 <span data-i18n="nav.stats">İstatistik</span></button>
+    <button class="nav-btn" data-section="settings" data-mobile>⚙️ <span data-i18n="nav.settings">Ayarlar</span></button>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<main id="main">
+
+  <!-- ═══ HOME ═══ -->
+  <section id="section-home" class="section active">
+
+    <div class="hero">
+      <div class="hero-content">
+        <div class="tournament-badge animate-in">
+          <span>🏆</span>
+          <span data-i18n="hero.badge">FIFA World Cup™</span>
+        </div>
+        <h1 class="hero-title animate-in delay-1">
+          <span class="t-world">WORLD</span>
+          <span class="t-cup">CUP</span>
+          <span class="t-year">2026</span>
+        </h1>
+        <p class="hero-hosts animate-in delay-2">
+          <span>🇺🇸 USA</span>
+          <span class="host-dot">·</span>
+          <span>🇨🇦 Canada</span>
+          <span class="host-dot">·</span>
+          <span>🇲🇽 Mexico</span>
+        </p>
+
+        <!-- Pre-tournament countdown -->
+        <div id="countdown-wrap" class="countdown-wrap animate-in delay-3">
+          <p class="cd-label" data-i18n="hero.countdown_label">Turnuva Başlamasına</p>
+          <div class="countdown-grid">
+            <div class="cd-block">
+              <div class="cd-num" id="cd-days">--</div>
+              <div class="cd-unit" data-i18n="countdown.days">Gün</div>
+            </div>
+            <div class="cd-sep">:</div>
+            <div class="cd-block">
+              <div class="cd-num" id="cd-hours">--</div>
+              <div class="cd-unit" data-i18n="countdown.hours">Saat</div>
+            </div>
+            <div class="cd-sep">:</div>
+            <div class="cd-block">
+              <div class="cd-num" id="cd-minutes">--</div>
+              <div class="cd-unit" data-i18n="countdown.minutes">Dakika</div>
+            </div>
+            <div class="cd-sep">:</div>
+            <div class="cd-block">
+              <div class="cd-num" id="cd-seconds">--</div>
+              <div class="cd-unit" data-i18n="countdown.seconds">Saniye</div>
+            </div>
+          </div>
+
+          <div class="hero-tags">
+            <span class="hero-tag">📍 <span data-i18n="hero.start_date">11 Haz 2026</span></span>
+            <span class="hero-tag">🏟️ <span data-i18n="hero.venues">16 Şehir</span></span>
+            <span class="hero-tag">👥 <span data-i18n="hero.teams">48 Takım</span></span>
+            <span class="hero-tag">⚽ <span data-i18n="hero.matches">104 Maç</span></span>
+          </div>
+        </div>
+
+        <!-- Tournament live indicator (shown when started) -->
+        <div id="tournament-live-wrap" class="tournament-live-wrap hidden">
+          <div class="live-glow-dot"></div>
+          <span data-i18n="hero.live_now">TURNUVA CANLI!</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick stats -->
+    <div class="container">
+      <div class="quick-stats-row">
+        <div class="qs-card glass-card clickable" id="qs-live-card" data-goto="live">
+          <div class="qs-icon">🔴</div>
+          <div class="qs-val" id="qs-live">0</div>
+          <div class="qs-label" data-i18n="qs.live">Canlı Maç</div>
+        </div>
+        <div class="qs-card glass-card clickable" id="qs-today-card" data-goto="schedule">
+          <div class="qs-icon">📅</div>
+          <div class="qs-val" id="qs-today">0</div>
+          <div class="qs-label" data-i18n="qs.today">Bugünkü Maç</div>
+        </div>
+        <div class="qs-card glass-card">
+          <div class="qs-icon">⚽</div>
+          <div class="qs-val" id="qs-goals">0</div>
+          <div class="qs-label" data-i18n="qs.goals">Toplam Gol</div>
+        </div>
+        <div class="qs-card glass-card clickable" data-goto="stats">
+          <div class="qs-icon">🥇</div>
+          <div class="qs-val" id="qs-leader">—</div>
+          <div class="qs-label" data-i18n="qs.leader">Gol Lideri</div>
+        </div>
+      </div>
+
+      <!-- Home live matches preview -->
+      <div id="home-live-preview" class="home-live-preview hidden">
+        <div class="section-header">
+          <h3 class="section-title-sm">
+            <span class="live-dot-sm"></span>
+            <span data-i18n="nav.live">Canlı Maçlar</span>
+          </h3>
+          <button class="see-all-btn" data-goto="live" data-i18n="common.see_all">Tümünü Gör →</button>
+        </div>
+        <div id="home-live-cards"></div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ═══ LIVE ═══ -->
+  <section id="section-live" class="section hidden">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">
+          <span class="live-dot-sm"></span>
+          <span data-i18n="nav.live">Canlı Maçlar</span>
+        </h2>
+        <div class="last-updated-wrap">
+          <span class="last-updated" id="live-last-updated"></span>
+          <button class="refresh-btn" id="live-refresh-btn" title="Yenile">↻</button>
+        </div>
+      </div>
+      <div id="live-container"></div>
+    </div>
+  </section>
+
+  <!-- ═══ GROUPS ═══ -->
+  <section id="section-groups" class="section hidden">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title" data-i18n="nav.groups">Grup Puan Durumu</h2>
+        <div class="last-updated-wrap">
+          <span class="last-updated" id="groups-last-updated"></span>
+          <button class="refresh-btn" id="groups-refresh-btn" title="Yenile">↻</button>
+        </div>
+      </div>
+      <div class="groups-legend">
+        <span class="legend-item"><span class="legend-dot q"></span><span data-i18n="groups.qualified">Son 16'ya Geçti</span></span>
+        <span class="legend-item"><span class="legend-dot p"></span><span data-i18n="groups.playoff">Playoff</span></span>
+      </div>
+      <div class="groups-grid" id="groups-container"></div>
+    </div>
+  </section>
+
+  <!-- ═══ SCHEDULE ═══ -->
+  <section id="section-schedule" class="section hidden">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title" data-i18n="nav.schedule">Maç Programı</h2>
+        <div class="last-updated-wrap">
+          <span class="last-updated" id="schedule-last-updated"></span>
+        </div>
+      </div>
+      <div class="schedule-filters">
+        <button class="filter-btn active" data-filter="all" data-i18n="schedule.all">Tümü</button>
+        <button class="filter-btn" data-filter="today" data-i18n="schedule.today">Bugün</button>
+        <button class="filter-btn" data-filter="upcoming" data-i18n="schedule.upcoming">Yaklaşan</button>
+        <button class="filter-btn" data-filter="finished" data-i18n="schedule.finished">Bitti</button>
+      </div>
+      <div id="schedule-container"></div>
+    </div>
+  </section>
+
+  <!-- ═══ STATS ═══ -->
+  <section id="section-stats" class="section hidden">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title" data-i18n="nav.stats">İstatistikler</h2>
+        <div class="last-updated-wrap">
+          <span class="last-updated" id="stats-last-updated"></span>
+        </div>
+      </div>
+      <div class="tabs-row">
+        <button class="tab-btn active" data-tab="scorers" data-i18n="stats.scorers">Gol Krallığı</button>
+        <button class="tab-btn" data-tab="assists" data-i18n="stats.assists">Asist Krallığı</button>
+        <button class="tab-btn" data-tab="cards" data-i18n="stats.cards">Kart İst.</button>
+      </div>
+      <div id="stats-container"></div>
+    </div>
+  </section>
+
+  <!-- ═══ SETTINGS ═══ -->
+  <section id="section-settings" class="section hidden">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title" data-i18n="nav.settings">Ayarlar</h2>
+      </div>
+      <div class="settings-grid">
+
+        <div class="settings-card glass-card">
+          <h3 class="settings-card-title">🔑 <span data-i18n="settings.api_title">API Bağlantısı</span></h3>
+          <p class="settings-desc" data-i18n="settings.api_desc">Canlı veriler için API-Football anahtarınızı girin. Ücretsiz kayıt için:</p>
+          <a href="https://dashboard.api-football.com" target="_blank" class="api-link">🔗 dashboard.api-football.com</a>
+          <div class="form-group">
+            <label class="form-label" data-i18n="settings.api_key_label">API Key</label>
+            <div class="input-wrap">
+              <input type="password" id="api-key-input" class="form-input" placeholder="xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx">
+              <button class="eye-btn" id="toggle-api-key">👁</button>
+            </div>
+          </div>
+          <div class="mode-badge" id="mode-badge">
+            <span class="mode-dot demo-dot"></span>
+            <span id="mode-text" data-i18n="settings.demo_mode">Demo Modu</span>
+          </div>
+          <button class="btn-primary" id="save-api-key" data-i18n="settings.save">Kaydet</button>
+          <div class="save-msg hidden" id="save-msg">✅ <span data-i18n="settings.saved">Kaydedildi!</span></div>
+        </div>
+
+        <div class="settings-card glass-card">
+          <h3 class="settings-card-title">🌐 <span data-i18n="settings.lang_title">Dil / Language</span></h3>
+          <div class="lang-grid" id="settings-lang-grid"></div>
+        </div>
+
+        <div class="settings-card glass-card">
+          <h3 class="settings-card-title">ℹ️ <span data-i18n="settings.about_title">Hakkında</span></h3>
+          <div class="about-body">
+            <div class="about-logo">⚽</div>
+            <p class="about-name">FIFA World Cup 2026</p>
+            <p class="about-version">v1.0.0</p>
+            <p class="about-credit" data-i18n="settings.powered_by">Veriler: API-Football (api-sports.io)</p>
+            <p class="about-refresh-info" data-i18n="settings.refresh_info">Canlı maçlar 30sn · Gruplar 60sn · İstatistik 5dk</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Toast -->
+<div class="toast hidden" id="toast"></div>
+
+<!-- Goal celebration overlay -->
+<div class="goal-overlay hidden" id="goal-overlay">
+  <div class="goal-text">⚽ GOL!</div>
+</div>
+
+<script src="js/translations.js"></script>
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

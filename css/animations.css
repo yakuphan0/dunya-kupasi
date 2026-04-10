@@ -1,0 +1,160 @@
+/* ═══════════════════════════════════
+   FIFA WORLD CUP 2026 — ANIMATIONS
+   ═══════════════════════════════════ */
+
+/* ── Live pulse (red dot) ── */
+@keyframes livePulse {
+  0%   { box-shadow: 0 0 0 0 rgba(230,57,70,0.6); }
+  70%  { box-shadow: 0 0 0 8px rgba(230,57,70,0); }
+  100% { box-shadow: 0 0 0 0 rgba(230,57,70,0); }
+}
+
+/* ── Spin (loading) ── */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Fade up (animate-in) ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Slide up fade (toast) ── */
+@keyframes slideUpFade {
+  from { opacity: 0; transform: translateX(-50%) translateY(12px); }
+  to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+/* ── Goal pop ── */
+@keyframes goalPop {
+  0%   { transform: scale(0.3) rotate(-10deg); opacity: 0; }
+  60%  { transform: scale(1.15) rotate(3deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+/* ── Number flip (countdown) ── */
+@keyframes numFlip {
+  0%   { transform: rotateX(0deg); }
+  50%  { transform: rotateX(-90deg); opacity: 0.5; }
+  100% { transform: rotateX(0deg); }
+}
+.cd-num.flip { animation: numFlip 0.3s ease; }
+
+/* ── Ticker effect for live score change ── */
+@keyframes scoreGlow {
+  0%   { color: var(--text); text-shadow: none; }
+  40%  { color: var(--gold); text-shadow: 0 0 30px rgba(240,184,64,0.8), 0 0 60px rgba(240,184,64,0.4); }
+  100% { color: var(--gold); text-shadow: 0 0 20px rgba(240,184,64,0.4); }
+}
+.score-updated { animation: scoreGlow 1s ease forwards; }
+
+/* ── Card row pulse (new event) ── */
+@keyframes eventPulse {
+  0%   { background: rgba(240,184,64,0.12); }
+  100% { background: transparent; }
+}
+.event-new { animation: eventPulse 1.2s ease; }
+
+/* ── Live match card border pulse ── */
+@keyframes borderGlow {
+  0%, 100% { border-color: rgba(230,57,70,0.2); }
+  50%       { border-color: rgba(230,57,70,0.5); }
+}
+.match-card.live { animation: borderGlow 2.5s infinite; }
+
+/* ── Shimmer (skeleton loading) ── */
+@keyframes shimmer {
+  0%   { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, var(--card) 25%, var(--card-h) 50%, var(--card) 75%);
+  background-size: 800px 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: var(--radius-sm);
+}
+
+/* ── Hero orb drift ── */
+@keyframes orbDrift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%       { transform: translate(30px, -20px) scale(1.05); }
+  66%       { transform: translate(-20px, 30px) scale(0.97); }
+}
+.orb-1 { animation: orbDrift 18s ease-in-out infinite; }
+.orb-2 { animation: orbDrift 22s ease-in-out infinite reverse; }
+.orb-3 { animation: orbDrift 15s ease-in-out infinite 5s; }
+
+/* ── Countdown number update ── */
+@keyframes numUpdate {
+  0%   { transform: translateY(-8px); opacity: 0; }
+  100% { transform: translateY(0);    opacity: 1; }
+}
+.cd-num.updated { animation: numUpdate 0.2s ease; }
+
+/* ── Stat rank medal glow ── */
+@keyframes medalGlow {
+  0%, 100% { filter: drop-shadow(0 0 4px currentColor); }
+  50%       { filter: drop-shadow(0 0 12px currentColor); }
+}
+.stats-rank.gold   { animation: medalGlow 2s infinite; }
+.stats-rank.silver { animation: medalGlow 3s infinite 0.5s; }
+
+/* ── Refresh button spin ── */
+@keyframes refreshSpin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+.refresh-btn.spinning { animation: refreshSpin 0.6s linear; }
+
+/* ── Mobile nav slide down ── */
+@keyframes slideDown {
+  from { transform: translateY(-10px); opacity: 0; }
+  to   { transform: translateY(0);     opacity: 1; }
+}
+.mobile-nav:not(.hidden) { animation: slideDown 0.25s ease; }
+
+/* ── Dropdown appear ── */
+@keyframes dropIn {
+  from { transform: translateY(-8px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+.lang-dropdown:not(.hidden) { animation: dropIn 0.2s ease; }
+
+/* ── Gold shimmer on title ── */
+@keyframes goldShimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+.t-cup {
+  background-size: 200% auto;
+  animation: goldShimmer 4s linear infinite;
+}
+
+/* ── Hover lift for cards ── */
+.glass-card, .match-card, .group-card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.glass-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+}
+
+/* ── Table row hover ── */
+.stats-table tbody tr {
+  transition: background 0.15s;
+}
+
+/* ── Goal celebration confetti ── */
+@keyframes confettiFall {
+  0%   { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh)  rotate(720deg); opacity: 0; }
+}
+.confetti-piece {
+  position: fixed;
+  width: 10px; height: 10px;
+  border-radius: 2px;
+  pointer-events: none;
+  z-index: 10000;
+  animation: confettiFall linear forwards;
+}
